@@ -1,0 +1,14 @@
+# Normalize line endings to LF in the repository regardless of OS
+* text=auto eol=lf
+*.py  text eol=lf
+*.md  text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+
+# Binary files — do not mangle
+*.png binary
+*.gif binary
+*.jpg binary
+*.db  binary

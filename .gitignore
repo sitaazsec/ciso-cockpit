@@ -1,0 +1,56 @@
+# Environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# uv
+.venv/
+.uv/
+# uv.lock is intentionally committed for reproducible builds
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Mypy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Database — do not commit generated data; seed_generator.py recreates it
+data/ciso_cockpit.db
+data/ciso_cockpit.duckdb
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/*.ipynb
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime logs
+*.log
+
+# Generated docs assets (screenshots populated in Sprint 5)
+docs/screenshots/*.png
+docs/screenshots/*.gif

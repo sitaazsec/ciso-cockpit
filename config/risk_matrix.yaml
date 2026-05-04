@@ -1,0 +1,48 @@
+matrix:
+  '5':
+  - MEDIUM
+  - HIGH
+  - HIGH
+  - VERY HIGH
+  - VERY HIGH
+  '4':
+  - MEDIUM
+  - MEDIUM
+  - HIGH
+  - HIGH
+  - VERY HIGH
+  '3':
+  - LOW
+  - MEDIUM
+  - HIGH
+  - HIGH
+  - VERY HIGH
+  '2':
+  - LOW
+  - MEDIUM
+  - MEDIUM
+  - HIGH
+  - VERY HIGH
+  '1':
+  - LOW
+  - LOW
+  - MEDIUM
+  - HIGH
+  - HIGH
+probability_labels:
+  '5': Nearly Certain
+  '4': Likely
+  '3': Possible
+  '2': Unlikely
+  '1': Rare
+impact_labels:
+  '1': Insignificant
+  '2': Minor
+  '3': Moderate
+  '4': High
+  '5': Very High
+level_colors:
+  LOW: '#8fbc72'
+  MEDIUM: '#f5c842'
+  HIGH: '#e07b39'
+  VERY HIGH: '#c0392b'

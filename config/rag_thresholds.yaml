@@ -1,0 +1,304 @@
+# ==============================================================================
+# RAG Threshold Configuration — CISO Cockpit
+# ==============================================================================
+# Every metric that the Cockpit tracks has exactly one entry here.
+# Edit the threshold numbers to match your organization's risk appetite and
+# policy commitments. No Python changes required.
+#
+# Schema per entry:
+#   direction:    "higher_is_better" | "lower_is_better"
+#   green_above:  (higher_is_better) value >= this → Green
+#   amber_above:  (higher_is_better) amber_above <= value < green_above → Amber
+#                 value < amber_above → Red
+#   green_below:  (lower_is_better)  value <= this → Green
+#   amber_below:  (lower_is_better)  green_below < value <= amber_below → Amber
+#                 value > amber_below → Red
+#   target:       The organizational target stored with each canonical row.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Domain 1 — Asset & Inventory (NIST CSF: Identify)
+# ------------------------------------------------------------------------------
+
+asset_coverage_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 85.0
+  target: 98.0
+  # % of known assets with an up-to-date inventory record.
+
+shadow_it_count:
+  direction: lower_is_better
+  green_below: 5.0
+  amber_below: 20.0
+  target: 0.0
+  # Detected unsanctioned applications or services in the environment.
+
+# ------------------------------------------------------------------------------
+# Domain 2 — Risk Posture (NIST CSF: Identify)
+# ------------------------------------------------------------------------------
+
+composite_risk_index:
+  direction: lower_is_better
+  green_below: 25.0
+  amber_below: 50.0
+  target: 20.0
+  # Weighted composite of likelihood and impact across all open risks (0–100).
+
+top_risks_aging_days:
+  direction: lower_is_better
+  green_below: 30.0
+  amber_below: 90.0
+  target: 30.0
+  # Average age in days of the top-5 open risks by severity.
+
+# ------------------------------------------------------------------------------
+# Domain 3 — Governance & Policy (NIST CSF: Govern)
+# ------------------------------------------------------------------------------
+
+policy_freshness_pct:
+  direction: higher_is_better
+  green_above: 90.0
+  amber_above: 75.0
+  target: 95.0
+  # % of policies reviewed and approved within the last 12 months.
+
+exception_backlog_count:
+  direction: lower_is_better
+  green_below: 5.0
+  amber_below: 15.0
+  target: 0.0
+  # Open policy exceptions awaiting review or remediation.
+
+# ------------------------------------------------------------------------------
+# Domain 4 — Identity & Access (NIST CSF: Protect)
+# ------------------------------------------------------------------------------
+
+mfa_coverage_pct:
+  direction: higher_is_better
+  green_above: 98.0
+  amber_above: 90.0
+  target: 100.0
+  # % of user accounts with MFA enrolled and enforced.
+
+privileged_account_hygiene_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 80.0
+  target: 100.0
+  # % of privileged accounts meeting hygiene policy (rotation, review, JIT).
+
+orphaned_accounts_count:
+  direction: lower_is_better
+  green_below: 3.0
+  amber_below: 10.0
+  target: 0.0
+  # Active accounts with no associated active employee or service record.
+
+# ------------------------------------------------------------------------------
+# Domain 5 — Vulnerability Management (NIST CSF: Protect)
+# ------------------------------------------------------------------------------
+
+kev_exposure_count:
+  direction: lower_is_better
+  green_below: 0.0
+  amber_below: 3.0
+  target: 0.0
+  # Count of unpatched CISA Known Exploited Vulnerabilities in the environment.
+  # Any exposure here is a board-level risk signal.
+
+p1_sla_attainment_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 80.0
+  target: 100.0
+  # % of Priority-1 vulnerabilities remediated within the defined SLA window.
+  # SLA window defined in config/policy_thresholds.yaml (Sprint 2).
+
+vuln_mttr_days:
+  direction: lower_is_better
+  green_below: 14.0
+  amber_below: 30.0
+  target: 7.0
+  # Mean time to remediate across all open vulnerability findings (days).
+
+# ------------------------------------------------------------------------------
+# Domain 6 — Endpoint Security (NIST CSF: Protect)
+# ------------------------------------------------------------------------------
+
+edr_coverage_pct:
+  direction: higher_is_better
+  green_above: 98.0
+  amber_above: 90.0
+  target: 100.0
+  # % of managed endpoints with an active, healthy EDR agent deployed.
+
+agent_health_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 85.0
+  target: 100.0
+  # % of deployed EDR agents reporting healthy status in the last 24 hours.
+
+isolation_count:
+  direction: lower_is_better
+  green_below: 2.0
+  amber_below: 10.0
+  target: 0.0
+  # Endpoints isolated by the EDR platform in the period. Elevated counts
+  # indicate active threat activity or investigation, not remediation success.
+
+# ------------------------------------------------------------------------------
+# Domain 7 — Data Protection (NIST CSF: Protect)
+# ------------------------------------------------------------------------------
+
+dlp_events_count:
+  direction: lower_is_better
+  green_below: 10.0
+  amber_below: 50.0
+  target: 0.0
+  # DLP policy violations (confirmed exfiltration attempts or data mishandling).
+  # Distinguish from informational alerts in source system before ingesting.
+
+encryption_coverage_pct:
+  direction: higher_is_better
+  green_above: 99.0
+  amber_above: 95.0
+  target: 100.0
+  # % of data assets (endpoints, cloud storage, databases) with encryption at rest.
+
+dsar_turnaround_days:
+  direction: lower_is_better
+  green_below: 20.0
+  amber_below: 28.0
+  target: 15.0
+  # Average days to fulfill a Data Subject Access Request.
+  # Regulatory ceiling is 30 days (GDPR Art. 12). Green threshold provides buffer.
+
+# ------------------------------------------------------------------------------
+# Domain 8 — Threat Detection (NIST CSF: Detect)
+# ------------------------------------------------------------------------------
+
+mttd_hours:
+  direction: lower_is_better
+  green_below: 24.0
+  amber_below: 72.0
+  target: 8.0
+  # Mean time to detect a security incident from initial indicator (hours).
+
+alert_volume_count:
+  direction: lower_is_better
+  green_below: 500.0
+  amber_below: 2000.0
+  target: 300.0
+  # Total actionable alerts generated in the period (after deduplication).
+  # Downward trend indicates SOC tuning progress and reduced noise.
+
+false_positive_rate_pct:
+  direction: lower_is_better
+  green_below: 10.0
+  amber_below: 25.0
+  target: 5.0
+  # % of alerts that on investigation require no action. Proxy for detection quality.
+
+# ------------------------------------------------------------------------------
+# Domain 9 — Incident Response (NIST CSF: Respond)
+# ------------------------------------------------------------------------------
+
+mttr_hours:
+  direction: lower_is_better
+  green_below: 4.0
+  amber_below: 24.0
+  target: 2.0
+  # Mean time to remediate / contain a confirmed security incident (hours).
+
+sev1_count:
+  direction: lower_is_better
+  green_below: 1.0
+  amber_below: 3.0
+  target: 0.0
+  # Severity-1 (business-impacting) incidents in the period.
+
+post_incident_actions_open:
+  direction: lower_is_better
+  green_below: 3.0
+  amber_below: 10.0
+  target: 0.0
+  # Open action items from post-incident reviews not yet closed.
+
+# ------------------------------------------------------------------------------
+# Domain 10 — Recovery & Resilience (NIST CSF: Recover)
+# ------------------------------------------------------------------------------
+
+rto_attainment_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 85.0
+  target: 100.0
+  # % of DR exercises where Recovery Time Objective was met or beaten.
+
+rpo_attainment_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 85.0
+  target: 100.0
+  # % of DR exercises where Recovery Point Objective was met or beaten.
+
+bcp_test_pass_rate_pct:
+  direction: higher_is_better
+  green_above: 90.0
+  amber_above: 75.0
+  target: 100.0
+  # % of Business Continuity Plan test scenarios that passed without exception.
+
+# ------------------------------------------------------------------------------
+# Domain 11 — Third-Party Risk (NIST CSF: Govern)
+# ------------------------------------------------------------------------------
+
+vendor_attestation_freshness_pct:
+  direction: higher_is_better
+  green_above: 90.0
+  amber_above: 75.0
+  target: 95.0
+  # % of active vendors with a current (within-policy) security attestation on file.
+
+high_risk_vendor_count:
+  direction: lower_is_better
+  green_below: 3.0
+  amber_below: 8.0
+  target: 0.0
+  # Vendors rated high-risk by tier classification with unresolved residual risk.
+
+residual_risk_score:
+  direction: lower_is_better
+  green_below: 20.0
+  amber_below: 40.0
+  target: 15.0
+  # Weighted residual risk score across the active vendor portfolio (0–100).
+
+# ------------------------------------------------------------------------------
+# Domain 12 — Human Risk & Awareness (NIST CSF: Protect)
+# ------------------------------------------------------------------------------
+
+phish_click_rate_pct:
+  direction: lower_is_better
+  green_below: 3.0
+  amber_below: 8.0
+  target: 2.0
+  # % of simulated phishing emails that resulted in a user click or credential entry.
+  # Expect Q4 spikes; contextual training response should be visible within 60 days.
+
+phish_report_rate_pct:
+  direction: higher_is_better
+  green_above: 30.0
+  amber_above: 15.0
+  target: 40.0
+  # % of simulated phishing emails reported by users to the security team.
+  # Rising report rate signals a healthy security culture, not just training compliance.
+
+security_training_completion_pct:
+  direction: higher_is_better
+  green_above: 95.0
+  amber_above: 85.0
+  target: 100.0
+  # % of required security awareness training modules completed by assigned users.
