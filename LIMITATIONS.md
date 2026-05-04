@@ -186,7 +186,7 @@ This disclosure is not optional. It is enforced by the PDF service.
 ## 6. What This Document Is
 
 This document is a governance artifact, not a marketing surface. It exists
-to give a reviewing CISO, a recruiter, a board member, or an auditor a clear
+to give a reviewing CISO, a board member, or an auditor a clear
 view of what the Cockpit can and cannot do. Updating this document is part
 of every sprint close-out.
 

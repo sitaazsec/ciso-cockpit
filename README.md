@@ -77,8 +77,7 @@ scope of what the AI translator does and doesn't do well:
 
 ## What it demonstrates
 
-The codebase is engineered to evidence six executive qualities without a
-single bullet point on a résumé:
+The codebase is engineered to evidence six executive qualities:
 
 | Quality | How the project proves it |
 | --- | --- |

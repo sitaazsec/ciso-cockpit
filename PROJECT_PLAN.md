@@ -20,9 +20,9 @@ Cockpit ingests their data through an AI translation layer that maps any
 source to a canonical KPI schema. No vendor-specific code is required to
 get started.
 
-This project is intentionally a portfolio artifact. It is engineered to be
-opened, run, and reviewed in under sixty seconds by an executive recruiter or
-hiring CISO.
+This project is designed to be immediately usable by any CISO or CISO Office
+seeking a board-ready security reporting platform — cloneable and operational
+in under sixty seconds.
 
 ---
 
@@ -143,7 +143,7 @@ is also the contract the AI translator is bound to honor.
 | --- | --- | --- |
 | Dashboard UI | Plotly Dash | Python-native, board-quality visuals |
 | API layer | FastAPI | Clean separation of data and presentation |
-| Storage | SQLite → DuckDB | Zero-setup, recruiter clones and runs immediately |
+| Storage | SQLite → DuckDB | Zero-setup, clone and run immediately |
 | Data validation | Pydantic v2 | Enforces clean KPI contract — AI output gate |
 | Synthetic data | Faker + NumPy | Realistic 24-month seasonality |
 | AI ingest | Anthropic Python SDK | Source-agnostic translation engine |
@@ -292,7 +292,7 @@ Committee without further editing.
 - [ ] Optional: deploy to Render or Fly.io free tier for live link
 - [ ] LinkedIn launch post drafted
 
-**Exit criteria:** A recruiter can clone, run, and present the project from a
+**Exit criteria:** Any user can clone, run, and present the project from a
 single README in under sixty seconds.
 
 ---
